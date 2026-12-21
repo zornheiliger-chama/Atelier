@@ -1,5 +1,16 @@
 # Atelier · Changements
 
+## 0.3.1-beta
+
+- Infobulle native sur les cartes des composants du panneau de droite et leurs boutons de prix.
+- Icônes des composants et encart de vérification des prix : quantité nécessaire, coût retenu, coût moyen, méthode d'approvisionnement et premiers paliers utilisés.
+- Présentation distincte du prix HV minimal, du prix d'achat marchand, des montants saisis et du coût de fabrication des intermédiaires.
+- Ancienneté par source, stocks marchands et relevés HV partiels explicités ; aucune recherche automatique déclenchée par le survol.
+- Conservation du nombre d'objets et du prix total du lot marchand pour vérifier le calcul unitaire, sans utiliser le prix de revente au marchand.
+- Montants des infobulles avec précision au cuivre, y compris au-delà d'une pièce d'or.
+- Actualisation d'une infobulle ouverte après mise à jour des prix ou changement du composant affiché ; fermeture au retrait de la carte ou de la fenêtre.
+- Conservation du type « marchand » lors de la réouverture d'un prix marchand saisi manuellement.
+
 ## 0.3.0-beta
 
 - Menu déroulant **Atelier Look / Horde / Alliance**, avec mémorisation du choix.

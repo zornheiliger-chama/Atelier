@@ -1,14 +1,23 @@
 # Atelier · Craft & Profit
 
-**Par Chamalla · WoW Forever · version 0.3.0 bêta**
+**Par Chamalla · WoW Forever · version 0.3.1 bêta**
 
-[Télécharger la version 0.3.0](https://github.com/zornheiliger-chama/Atelier/releases/tag/v0.3.0-beta)
+[Télécharger la version 0.3.1](https://github.com/zornheiliger-chama/Atelier/releases/tag/v0.3.1-beta)
 
-Le ZIP contient l’add-on, son code source complet, la documentation et les tests. Après extraction, copier uniquement le dossier `Atelier` dans le dossier `_forever_/Interface/AddOns/` du jeu.
+Le ZIP contient l’add-on, son code source complet, la documentation et les tests. Après extraction, copier uniquement le dossier `Atelier` dans le dossier `_forever_/Interface/AddOns/` du jeu. Pour une mise à jour, remplacer ce dossier puis saisir `/reload`.
 
-Version bêta : tests automatisés réussis, validation en jeu encore nécessaire.
+Version bêta : **290 assertions réussies** ; les nouvelles infobulles restent à valider en jeu.
+
+## Nouveautés de la version 0.3.1
+
+Survoler un composant du panneau de droite ou son bouton de prix affiche ses propriétés natives et un encart de vérification : quantité nécessaire, coût retenu, prix HV et marchand, saisies manuelles et ancienneté des relevés. Les coûts des intermédiaires fabriqués et les surplus restent distincts des cotations d’achat direct.
+
+Les prix proviennent des derniers relevés disponibles. **Vérifier à l’HV** actualise les cotations HV ; ouvrir le marchand concerné relève ses prix d’achat par unité et par lot.
 
 ## Captures en jeu
+
+*Captures de la version 0.3.0. Les nouvelles infobulles de composants 0.3.1 ne sont pas représentées.*
+
 
 ### Thème Alliance et choix de l’apparence
 
@@ -28,7 +37,7 @@ L’onglet **Ventes & bénéfices** permet de consulter les ventes et les béné
 
 ![Historique des ventes et bénéfices avec le thème Horde](Atelier_Horde_Historique.png)
 
-Version 0.3.0 bêta, par **Chamalla**, interface française, conçue pour WoW Forever 1.60.1 / interface 16001.
+Version 0.3.1 bêta, par **Chamalla**, interface française, conçue pour WoW Forever 1.60.1 / interface 16001.
 Le numéro du client a été lu dans l'installation locale. Aucun fichier du jeu n'a été modifié.
 
 ## Installation sur ton Mac
@@ -51,6 +60,22 @@ Le numéro du client a été lu dans l'installation locale. Aucun fichier du jeu
 **Vérifier à l'HV** actualise aussi les matières premières des intermédiaires connus. **Plan & achats** détaille les achats, les sous-crafts puis le craft final. **Intermédiaires : auto** compare l'achat des composants et leur fabrication. Cliquer dessus passe en mode **achat**, pour comparer les deux hypothèses.
 
 Chaque recette présente son icône. Survoler cette icône ou sa ligne affiche **l'infobulle native de l'objet fabriqué**, avec les propriétés que le client WoW expose, comme dans l'inventaire. La version démo utilise des objets fictifs et affiche donc une explication à la place des propriétés. Les propriétés ne sont pas reconstituées par Atelier.
+
+### Vérifier les composants au survol
+
+Dans le panneau de droite, survoler **la carte, l'icône, le nom ou le bouton de prix d'un composant** affiche son infobulle native, suivie d'un encart **Atelier · Prix d'achat**. Cet encart indique :
+
+- La quantité nécessaire et le coût retenu pour cette quantité dans le plan du lot.
+- La méthode retenue : HV, marchand, combinaison des deux, saisie manuelle, fabrication ou surplus déjà payé dans ce lot.
+- Le coût moyen par unité requise ; les premiers paliers réellement utilisés si l'achat combine plusieurs prix ou sources.
+- Séparément, le prix minimal observé à l'HV et le prix d'achat au marchand mémorisé par ce personnage, avec la taille et le prix du lot marchand si cette information a été relevée.
+- L'ancienneté de chaque source, les relevés HV partiels et le stock marchand observé. Un prix manquant reste inconnu.
+
+Les prix de l'encart proviennent des **derniers relevés disponibles**. Le survol ne déclenche pas de recherche à l'HV. **Vérifier à l'HV** actualise les cotations HV ; ouvrir le marchand concerné relève son prix d'achat et ses remises. Le prix marchand par unité est le prix du lot divisé par son nombre d'objets. Il ne faut pas le confondre avec le **prix de revente au marchand** éventuellement affiché dans l'infobulle native du jeu.
+
+Le minimum HV concerne seulement le palier le moins cher. Le coût retenu prend en compte la quantité nécessaire et les paliers encore disponibles dans le plan. Si fabriquer un intermédiaire est préférable, le coût de ses matières premières reste utilisé ; sa cotation HV est présentée comme une observation distincte. **Plan & achats** donne les étapes et matières premières. Les montants au survol conservent les pièces de cuivre même au-delà d'une pièce d'or ; `~` signale un prix unitaire ou moyen arrondi au cuivre.
+
+Cliquer sur le montant permet toujours de saisir un prix d'achat direct. Une saisie est prioritaire pour l'achat direct ; le plan peut encore préférer fabriquer le composant. Une valeur marquée **Marchand manuel (déclaré)** reste une déclaration, distincte d'un prix relevé auprès d'un marchand. Les infobulles de démonstration annoncent explicitement leurs prix fictifs.
 
 Le bouton **Automatique** dans l'éditeur supprime seulement la correction du prix concerné. Un scan ne remplace jamais une saisie manuelle. La démonstration est accessible uniquement par la commande **`/atelier demo`**, qui permet aussi de la quitter. Aucun bouton de démo n'apparaît dans l'interface. Le mode démo ne modifie ni les recettes ni les prix réels ; les filtres sont communs.
 
@@ -97,7 +122,7 @@ Le bouton **Coût…** permet de saisir un coût total, de demander une estimati
 
 **Déduplication prudente :** les relectures ne doivent pas réimporter les mêmes courriers. Les factures identiques présentes simultanément sont comptées séparément. Comme le client ne fournit pas d'identifiant unique de courrier dans cette API, certains cas très rapprochés de courriers identiques, de collecte et de listes partielles peuvent rester ambigus. Vérifier les chiffres après import. Aucun nom d'acheteur, expéditeur privé ou corps de courrier n'est sauvegardé.
 
-## Ce que calcule la version 0.3.0
+## Ce que calcule la version 0.3.1
 
 - Coût économique du lot, y compris les composants déjà possédés : aucun composant n'est présumé gratuit.
 - Composants intermédiaires : pour chaque quantité nécessaire, comparaison de son achat direct avec sa fabrication via les seules recettes apprises. Les recettes peuvent appartenir à l'un ou l'autre des métiers synchronisés.
