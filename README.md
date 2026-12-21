@@ -8,6 +8,26 @@ Le ZIP contient l’add-on, son code source complet, la documentation et les tes
 
 Version bêta : tests automatisés réussis, validation en jeu encore nécessaire.
 
+## Captures en jeu
+
+### Thème Alliance et choix de l’apparence
+
+Le menu propose trois apparences : **Atelier Look**, **Horde** et **Alliance**.
+
+![Liste des crafts avec le thème Alliance et le menu des apparences](Atelier_Alliance_Themes.png)
+
+### Infobulle des objets
+
+Survoler un objet affiche ses propriétés dans l’infobulle du jeu.
+
+![Propriétés d’un objet affichées au survol dans Atelier](Atelier_Alliance_Infobulle.png)
+
+### Historique des ventes avec le thème Horde
+
+L’onglet **Ventes & bénéfices** permet de consulter les ventes et les bénéfices sur la période choisie.
+
+![Historique des ventes et bénéfices avec le thème Horde](Atelier_Horde_Historique.png)
+
 Version 0.3.0 bêta, par **Chamalla**, interface française, conçue pour WoW Forever 1.60.1 / interface 16001.
 Le numéro du client a été lu dans l'installation locale. Aucun fichier du jeu n'a été modifié.
 
