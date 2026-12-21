@@ -2,7 +2,9 @@
 
 **Par Chamalla · WoW Forever · version 0.3.1 bêta**
 
-[Télécharger la version 0.3.1](https://github.com/zornheiliger-chama/Atelier/releases/tag/v0.3.1-beta)
+**[Télécharger directement Atelier_v0.3.1.zip](https://github.com/zornheiliger-chama/Atelier/releases/download/v0.3.1-beta/Atelier_v0.3.1.zip)**
+
+[Notes de version](https://github.com/zornheiliger-chama/Atelier/releases/tag/v0.3.1-beta)
 
 Le ZIP contient l’add-on, son code source complet, la documentation et les tests. Après extraction, copier uniquement le dossier `Atelier` dans le dossier `_forever_/Interface/AddOns/` du jeu. Pour une mise à jour, remplacer ce dossier puis saisir `/reload`.
 
