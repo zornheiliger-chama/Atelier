@@ -1,5 +1,18 @@
 # Atelier · Craft & Profit
 
+## Langue / Language
+
+| Langue / Language | Installation ZIP | Documentation |
+| --- | --- | --- |
+| Français (FR) | [Télécharger FR](https://github.com/zornheiliger-chama/Atelier/releases/download/v0.3.1-beta/Atelier_v0.3.1.zip) | [Guide français](#installation-sur-ton-mac) |
+| English (EN) | [Download EN](https://github.com/zornheiliger-chama/Atelier/releases/download/v0.3.1-beta-en/Atelier_v0.3.1_EN.zip) | [English guide](README_EN.md) |
+
+Même version 0.3.1, mêmes fonctionnalités. Installer une seule édition à la fois dans le dossier `Atelier`.
+
+Same 0.3.1 features. Install one language edition at a time in the `Atelier` folder. Item names and native tooltips follow the game client language.
+
+## Guide français (FR)
+
 **Par Chamalla · WoW Forever · version 0.3.1 bêta**
 
 **[Télécharger directement Atelier_v0.3.1.zip](https://github.com/zornheiliger-chama/Atelier/releases/download/v0.3.1-beta/Atelier_v0.3.1.zip)**
